@@ -109,7 +109,7 @@ var NAMES={b:[LIC,HD,R9,R45],c:[LIC,HD,RW,LR]};
 var PER={};PER[LIC]=36;PER[HD]=12;PER[COMB]=3;PER[R9]=12;PER[R45]=6;PER[RW]=3;PER[LR]=3;
 var BASIC_T=["קורס שיקוף","קורס בסיסי"],CORE_T=["סיירים","קורס הגנ״ש","אחמ״ש","קורס נהיגה מתקדם"];
 var TN={b:"בסיסי",c:"ליבה"};
-var MGR=21,ROUNDS=[21,7,1],ESC=7,EN="מפקד משמרת",MINR=5,TKN=12,PNAME="הפרויקט שלי";
+var MGR=21,ROUNDS=[21,7,1],ESC=7,EN="מפקד משמרת",MINR=5,TKN=120,PNAME="הפרויקט שלי";
 function mk(t,o){var x={};NAMES[t].forEach(function(n,i){x[n]=dt(o[i])});return x}
 var G=[
 {id:1,n:"דוד כהן",ph:"050-1112233",t:"c",ex:mk("c",[200,120,15,60]),tr:[{n:"סיירים",e:""},{n:"קורס נהיגה מתקדם",e:dt(20)}],rng:[{d:dt(-70),f:"אימון_מטווח.pdf"}]},
@@ -174,7 +174,7 @@ if(!canEdit())h=h.replace(/<button[\s\S]*?<\/button>/g,"");document.getElementBy
 if(tab=="guards"&&canEdit())fillT()}
 function saveS(){var m=parseInt(document.getElementById("sm").value,10),e=parseInt(document.getElementById("se").value,10),r=document.getElementById("sr").value.split(/[,\s]+/).map(Number).filter(function(x){return x>0&&x<=365&&x%1===0}).sort(function(a,b){return b-a}).filter(function(x,i,a){return a.indexOf(x)==i});
 if(!(m>0&&m<=365))return toast("ימים להתרעת מנהל: מספר בין 1 ל-365");if(!(e>=0&&e<=365))return toast("ימי הסלמה: מספר בין 0 ל-365");if(!r.length)return toast("סבבי מאבטח: לפחות מספר אחד, למשל 21,7,1");
-var cv=CY.map(function(c,k){return parseInt(document.getElementById("cy"+k).value,10)});if(cv.some(function(x){return!(x>=1&&x<=120)}))return toast("מחזור חידוש: מספר חודשים בין 1 ל-120");CY.forEach(function(c,k){PER[c[0]]=cv[k]});PER[RW]=PER[COMB];PER[LR]=PER[COMB];aud("עדכן הגדרות התרעות ומחזורים");MGR=m;ESC=e;ROUNDS=r;EN=document.getElementById("sn").value.trim()||"מפקד משמרת";var mn=parseInt(document.getElementById("smin").value,10);if(mn>=0&&mn<=999)MINR=mn;toast("ההגדרות נשמרו");renderM()}
+var cv=CY.map(function(c,k){return parseInt(document.getElementById("cy"+k).value,10)});if(cv.some(function(x){return!(x>=1&&x<=120)}))return toast("מחזור חידוש: מספר חודשים בין 1 ל-120");CY.forEach(function(c,k){PER[c[0]]=cv[k]});PER[RW]=PER[COMB];PER[LR]=PER[COMB];aud("עדכן הגדרות התרעות ומחזורים");MGR=m;ESC=e;ROUNDS=r;EN=esc(document.getElementById("sn").value.trim())||"מפקד משמרת";var mn=parseInt(document.getElementById("smin").value,10);if(mn>=0&&mn<=999)MINR=mn;saveCfg();toast("ההגדרות נשמרו");renderM()}
 function runR(){var m=alerts(MGR).length,g=alerts(Math.max.apply(null,ROUNDS)).length;toast("סבב הופעל: "+m+" התרעות למנהל, "+g+" למאבטחים")}
 function fillT(){var g=G.find(function(x){return x.id==document.getElementById("fg").value});document.getElementById("ft").innerHTML=(g.t=="c"?CORE_T:BASIC_T).map(function(n){return'<option>'+n+'</option>'}).join("")}
 function addT(){
@@ -403,7 +403,7 @@ function bdRef(){var e=document.getElementById("bdt");if(e)e.innerHTML=bdTable()
 function bdChips(){var A=G.filter(active),F=[["","הכל",A.length],["bad","פג תוקף",A.filter(function(g){return md(g)<0}).length],["30","פג תוך 30 יום",A.filter(function(g){return md(g)<=30}).length],["warn","דורשים טיפול",A.filter(function(g){return md(g)<=MGR||miss(g)}).length],["pend","מסמך ממתין",A.filter(function(g){return DOCS.some(function(d){return d.g==g.id})}).length]];return F.map(function(f){return'<button class="'+(BF.f==f[0]?"on":"")+'" onclick="BF.f=\''+f[0]+'\';bdRef()">'+f[1]+' ('+f[2]+')</button>'}).join("")}
 function boardHtml(){return rdStrip(0)+'<div class="box"><h2>🗂️ לוח מעקב: כל המאבטחים וכל הפריטים</h2><div class="chips noprint" id="bdc">'+bdChips()+'</div><div class="row noprint"><input placeholder="חיפוש שם או טלפון" value="'+esc(BF.q)+'" oninput="BF.q=this.value;bdRef()"><select onchange="BF.t=this.value;bdRef()"><option value="">כל הסוגים</option><option value="b"'+(BF.t=="b"?" selected":"")+'>בסיסי</option><option value="c"'+(BF.t=="c"?" selected":"")+'>ליבה</option></select><select onchange="BF.o=this.value;bdRef()"><option value="u">הדחוף קודם</option><option value="n"'+(BF.o=="n"?" selected":"")+'>לפי שם</option></select></div><div id="bdt">'+bdTable()+'</div></div>'}
 function setPN(){var e=document.getElementById("pnh");if(e)e.textContent=" · "+un(PNAME);document.title="ניהול מאבטחים · "+un(PNAME)}
-function savePN(){var v=document.getElementById("pnm").value.trim();if(!v)return toast("יש להזין שם פרויקט");var t=parseInt(document.getElementById("tkn").value,10);if(!(t>=1&&t<=9999))return toast("תקן: מספר בין 1 ל-9999");var rg=parseInt(document.getElementById("rgl").value,10);if(!(rg>=0&&rg<=999))return toast("יעד גיוס: מספר בין 0 ל-999");RGOAL=rg;PNAME=esc(v);TKN=t;setPN();aud("עדכן פרטי פרויקט: "+v+", תקן "+t);toast("פרטי הפרויקט נשמרו");renderM()}
+function savePN(){var v=document.getElementById("pnm").value.trim();if(!v)return toast("יש להזין שם פרויקט");var t=parseInt(document.getElementById("tkn").value,10);if(!(t>=1&&t<=9999))return toast("תקן: מספר בין 1 ל-9999");var rg=parseInt(document.getElementById("rgl").value,10);if(!(rg>=0&&rg<=999))return toast("יעד גיוס: מספר בין 0 ל-999");RGOAL=rg;PNAME=esc(v);TKN=t;saveCfg();setPN();aud("עדכן פרטי פרויקט: "+v+", תקן "+t);toast("פרטי הפרויקט נשמרו");renderM()}
 function ddOf(fid){var x=document.getElementById("dd"+fid);return x&&/^\d{4}-\d{2}-\d{2}$/.test(x.value)?x.value:""}
 function fixDd(e){var v=ddOf(e.id);if(v&&v!=e.dd){aud("תיקן תאריך מסמך "+e.k+": "+fd(e.dd)+" ← "+fd(v));e.dd=v;var d=DOCS.find(function(q){return q.fid==e.id});if(d)d.dd=v}}
 function docPrev(d){var g=G.find(function(x){return x.id==d.g}),e=g&&gf(g).find(function(f){return f.id==d.fid});return e&&e.blob?'<a class="lk" onclick="viewF('+g.id+','+e.id+')">👁 פתח קובץ</a>':''}
@@ -436,7 +436,9 @@ function cAdd(){var n=document.getElementById("cn").value.trim(),p=document.getE
 function cMove(id,st){var c=CAND.find(function(x){return x.id==id});if(!c)return;c.stg=st;aud("העביר מועמד לראיון: "+c.n);renderM()}
 function cDrop(id){var i=CAND.findIndex(function(x){return x.id==id});if(i<0)return;var why=prompt("סיבת נשירה (לא חובה)")||"לא צוין";var c=CAND.splice(i,1)[0];DROP.push({n:c.n,why:why,d:dt(0)});aud("מועמד נשר: "+c.n+" ("+why+")");toast(c.n+" סומן כנשר");renderM()}
 function cInvite(id){var i=CAND.findIndex(function(x){return x.id==id});if(i<0)return;var c=CAND.splice(i,1)[0],ex={};NAMES[c.t].forEach(function(k){ex[k]=""});var code=String(Math.floor(100000+Math.random()*900000));G.push({id:Date.now(),n:c.n,ph:c.ph,t:c.t,ex:ex,tr:[],rng:[],files:[],phase:"rec",st:"invited",code:code,src:c.src});aud("שלח הזמנה לאפליקציה: "+c.n);toast("ההזמנה נשלחה ל"+c.n+". הוא יעלה את מסמכי הגיוס בעצמו");renderM()}
-initSeeds();(function(){var g=G.find(function(x){return x.id==10});if(g)g.hired=dt(-3)})();showLogin();setPN();
+function saveCfg(){try{localStorage.setItem("gm_cfg",JSON.stringify({PNAME:PNAME,TKN:TKN,RGOAL:RGOAL,MINR:MINR,MGR:MGR,ESC:ESC,EN:EN,ROUNDS:ROUNDS,PER:PER}))}catch(e){}}
+function loadCfg(){try{var c=JSON.parse(localStorage.getItem("gm_cfg")||"null");if(!c)return;if(c.PNAME)PNAME=c.PNAME;if(c.TKN>0)TKN=c.TKN;if(c.RGOAL>=0)RGOAL=c.RGOAL;if(c.MINR>=0)MINR=c.MINR;if(c.MGR>0)MGR=c.MGR;if(c.ESC>=0)ESC=c.ESC;if(c.EN)EN=c.EN;if(c.ROUNDS&&c.ROUNDS.length)ROUNDS=c.ROUNDS;if(c.PER)Object.keys(c.PER).forEach(function(k){if(PER.hasOwnProperty(k)&&c.PER[k]>0)PER[k]=c.PER[k]})}catch(e){}}
+loadCfg();initSeeds();(function(){var g=G.find(function(x){return x.id==10});if(g)g.hired=dt(-3)})();showLogin();setPN();
 </script>
 </body>
 </html>
