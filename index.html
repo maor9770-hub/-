@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#1E40AF"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ניהול מאבטחים"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFfUlEQVR4Xu2c23XbMBAFpZzUYbdid5BO7Q5SSzrJB89hGL24FwCJfcx8UwCIHVyAEu3r28fXBeARP5gWeAZyAHKADskBJAfokBxAcoAOyQEkB+iQHEBygA7JASQH6JAcQHKADskBJAfokBxAcoAOyQEkB+iQHEBygA7JASQH6JAcQHKADsnxH39+/9LnMC1X/pD6cnnsxPvnd9qy2ygthzEnylpSUQ6jE/dUs6SQHM1OlLWkhBwDtdiSPkgyy3GQE3WCJKEcpzmR3pI8ckx0Iqsl4eVw5UQyS6LK4dyJHJYEkyOcE6EtiSFHAiciWuJajpROBLLEqRxFtHD+lZovOQo64TlIXMjhx4n3z29Xg7H9tH4UM+VwXgbnwzuBCXL4mfTLZf/Hs1ijHcvPsc1Fwf6D6nqlK0vOoZYcdidenBPrWFJCjh4nKluSXI6xWtywNJ44SHLKcagTDxVJaUkqOc50osJ2k0SOuVpk3W5iy+HKiXzbTUg5PDuRabuJJEcsJxJYEkOO6FoEPZS4liOZE+EOJfwLBngKcgBygA7JASQH6JAcQHKADskBJAfokBxAchxMypcFSY4BLGbk8wM5etk6kcwP5BhMJj+Qo4uHKqTxAznaeSFBDj+Qo5Hd8u9e4B/kaMFS+ASvsSHHISQw43JBDh1LbOSA5NCwmJEjNkgOjVJmIIdANTOQw0pBM5BjGGnOGVs4kO5jiY2U5Jejs7SWj6eMjfzbSuebFpXNSC5H55sWxc3ILMd9aS3Flsi6m6zkPHP0e9DfQgISytH/moXFjPSx4X1bsRTpht2P9F9g+Xf6dnbHMxHvyaHOnWVBd0aLpQsj6t2dzAQ51MlVZ9DSvtrmiqVxI+oYBnZtZIIcY2P5IZZ5POFxZiCWOxrOHDlUP9RFZmxf/SJkYIWkOxrYr8Q0OYz1W5Fm0479K9SBFZLuZWC/KjPlUJHm1C6fpdmBFbJ054TJcqiTrs6s2n7zCcbIlPE3M1kO+/pu3l86/ej8+JZYZnj5EkwtQLhZbvgbfHVOjmB+ciyoc3GOH+qonnHOaIfjRY4GP1TUSqvXj2JWv/c4kkP1Q12OUvsDKySNc2C//fiSQ6pfw0ZuZGCF4prh5UB6g1QbafYfyid1JyGN7bhhNOMuORrOp1INbvxYSrItzKgiSaMa1elYnMqhIlViteHeiVFFUsfjk+vbx5fPkTUcKUaVthPVDCfD9v600nP4CIpbM5weSLdIc6cu2SOQxiDd3fkEOHNIMyjVZjhS79J9TSGAHE6+/NglmRkBtpUVaZ1JdRqC1KN0LxOJkRwL0pxK1epE6ku6i7lEksOnH1nNiLSttO0vrgiUGQvBkkNFWtYNHN3+XELKIS3B4+ontSyN2Qkh5fBw+EhvRuxtRVqLUi13kVqTxumKqMkx8eG2iBmxk2OKH3XMyCDHmeePUmYkkUP14wTinjO2xD5zbLHXQwqAFfun7CNxTh45JOyVXlCvz0EqOaQla6+3/UqHG1wPqeRQa2OpuuWaFclO/2STY6wflc3I87Ryg7SCnxlQ3Iy0cqj50YnkYiASbisNJ4D7kLDHRlYzMifHgr1yWxswYyFzcrT5gRkrrv8cciD2khuxZ1Jc8icHNFNFjrELfWxrbqkih3Q4fU0RM0ocSLf017W/hUAUSg714eWeUmaUS44eP6qZUVSOhvNHQTPqyiH5UdOM0nIY/ShrRnU5dv2obAZywCvKPcraH1CLxwbJ8fThFjOQ4x9bGzBjgW3l1g/MWKnyPgc0QHLAU5ADkAN0SA4gOUCH5ACSA3RIDiA5QIfkAJIDdEgOIDlAh+QAkgN0SA4gOUCH5ACSA3RIDiA5QIfkAJIDdEgOIDlAh+QAkgN0SA54yl/g/hfXpgpbxwAAAABJRU5ErkJggg=="><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFfUlEQVR4Xu2c23XbMBAFpZzUYbdid5BO7Q5SSzrJB89hGL24FwCJfcx8UwCIHVyAEu3r28fXBeARP5gWeAZyAHKADskBJAfokBxAcoAOyQEkB+iQHEBygA7JASQH6JAcQHKADskBJAfokBxAcoAOyQEkB+iQHEBygA7JASQH6JAcQHKADsnxH39+/9LnMC1X/pD6cnnsxPvnd9qy2ygthzEnylpSUQ6jE/dUs6SQHM1OlLWkhBwDtdiSPkgyy3GQE3WCJKEcpzmR3pI8ckx0Iqsl4eVw5UQyS6LK4dyJHJYEkyOcE6EtiSFHAiciWuJajpROBLLEqRxFtHD+lZovOQo64TlIXMjhx4n3z29Xg7H9tH4UM+VwXgbnwzuBCXL4mfTLZf/Hs1ijHcvPsc1Fwf6D6nqlK0vOoZYcdidenBPrWFJCjh4nKluSXI6xWtywNJ44SHLKcagTDxVJaUkqOc50osJ2k0SOuVpk3W5iy+HKiXzbTUg5PDuRabuJJEcsJxJYEkOO6FoEPZS4liOZE+EOJfwLBngKcgBygA7JASQH6JAcQHKADskBJAfokBxAchxMypcFSY4BLGbk8wM5etk6kcwP5BhMJj+Qo4uHKqTxAznaeSFBDj+Qo5Hd8u9e4B/kaMFS+ASvsSHHISQw43JBDh1LbOSA5NCwmJEjNkgOjVJmIIdANTOQw0pBM5BjGGnOGVs4kO5jiY2U5Jejs7SWj6eMjfzbSuebFpXNSC5H55sWxc3ILMd9aS3Flsi6m6zkPHP0e9DfQgISytH/moXFjPSx4X1bsRTpht2P9F9g+Xf6dnbHMxHvyaHOnWVBd0aLpQsj6t2dzAQ51MlVZ9DSvtrmiqVxI+oYBnZtZIIcY2P5IZZ5POFxZiCWOxrOHDlUP9RFZmxf/SJkYIWkOxrYr8Q0OYz1W5Fm0479K9SBFZLuZWC/KjPlUJHm1C6fpdmBFbJ054TJcqiTrs6s2n7zCcbIlPE3M1kO+/pu3l86/ej8+JZYZnj5EkwtQLhZbvgbfHVOjmB+ciyoc3GOH+qonnHOaIfjRY4GP1TUSqvXj2JWv/c4kkP1Q12OUvsDKySNc2C//fiSQ6pfw0ZuZGCF4prh5UB6g1QbafYfyid1JyGN7bhhNOMuORrOp1INbvxYSrItzKgiSaMa1elYnMqhIlViteHeiVFFUsfjk+vbx5fPkTUcKUaVthPVDCfD9v600nP4CIpbM5weSLdIc6cu2SOQxiDd3fkEOHNIMyjVZjhS79J9TSGAHE6+/NglmRkBtpUVaZ1JdRqC1KN0LxOJkRwL0pxK1epE6ku6i7lEksOnH1nNiLSttO0vrgiUGQvBkkNFWtYNHN3+XELKIS3B4+ontSyN2Qkh5fBw+EhvRuxtRVqLUi13kVqTxumKqMkx8eG2iBmxk2OKH3XMyCDHmeePUmYkkUP14wTinjO2xD5zbLHXQwqAFfun7CNxTh45JOyVXlCvz0EqOaQla6+3/UqHG1wPqeRQa2OpuuWaFclO/2STY6wflc3I87Ryg7SCnxlQ3Iy0cqj50YnkYiASbisNJ4D7kLDHRlYzMifHgr1yWxswYyFzcrT5gRkrrv8cciD2khuxZ1Jc8icHNFNFjrELfWxrbqkih3Q4fU0RM0ocSLf017W/hUAUSg714eWeUmaUS44eP6qZUVSOhvNHQTPqyiH5UdOM0nIY/ShrRnU5dv2obAZywCvKPcraH1CLxwbJ8fThFjOQ4x9bGzBjgW3l1g/MWKnyPgc0QHLAU5ADkAN0SA4gOUCH5ACSA3RIDiA5QIfkAJIDdEgOIDlAh+QAkgN0SA4gOUCH5ACSA3RIDiA5QIfkAJIDdEgOIDlAh+QAkgN0SA54yl/g/hfXpgpbxwAAAABJRU5ErkJggg=="><title>מערכת ניהול מאבטחים</title>
+<meta name="claude:search" content="הדמיה עובדת של מערכת ניהול מאבטחים בעברית: מאבטחים בסיסיים ומאבטחי ליבה, מחזורי רענון נשק, הצהרות בריאות, אישורי אימון מהמטווח והתרעות בסבבים למנהל ולמאבטח.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#17212b;--mut:#64748b;--bd:#e2e8f0;--pri:#1e40af;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--okb:#dcfce7;--wb:#fef3c7;--bb:#fee2e2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--mut:#94a3b8;--bd:#334155;--pri:#60a5fa;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--okb:#14532d;--wb:#78350f;--bb:#7f1d1d}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+header{background:var(--pri);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) header{color:#0f172a}}
+h1{font-size:18px;margin:0}
+.sw button{border:0;padding:7px 14px;border-radius:8px;font:inherit;cursor:pointer;background:rgba(255,255,255,.25);color:inherit;margin-inline-start:6px}
+.sw button.on{background:#fff;color:#1e40af;font-weight:700}
+main{max-width:1280px;margin:0 auto;padding:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tabs button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:20px;font:inherit;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button.on{color:#0f172a}}
+
+#mgr{display:flex;flex-direction:row;gap:14px;align-items:flex-start}
+#mgr.hide{display:none}
+#mv{flex:1;min-width:0;max-width:100%}
+#mv .box{overflow-x:auto}
+body{overflow-x:hidden}
+@media(max-width:760px){#mv table{font-size:13px}#mv td,#mv th{padding:6px 5px}}
+#mt{width:230px;flex:none;position:sticky;top:10px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 20px);overflow-y:auto;transition:width .15s}
+#mt button{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:0;background:transparent;color:var(--tx);padding:10px 12px;border-radius:8px;font:inherit;cursor:pointer;white-space:nowrap}
+#mt button:hover{background:var(--bg)}
+#mt button.on{background:var(--pri);color:#fff;font-weight:700}
+#mt button i{font-style:normal;font-size:18px;width:22px;text-align:center;flex:none}
+#mt button span{overflow:hidden;text-overflow:ellipsis}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #mt button.on{color:#0f172a}}
+#mgr.nc #mt{width:58px}#mgr.nc #mt button span{display:none}#mgr.nc #mt button{justify-content:center;padding:10px 0}
+#nb{display:none;border:0;background:rgba(255,255,255,.25);color:inherit;font:inherit;font-size:20px;line-height:1;padding:6px 12px;border-radius:8px;cursor:pointer;margin-inline-end:8px}
+#nv{display:none}
+@media(max-width:760px){
+main{padding:10px}
+#mgr{display:block}
+#mt{position:fixed;top:0;bottom:0;right:0;width:260px;max-height:none;border-radius:12px 0 0 12px;z-index:50;transform:translateX(105%);transition:transform .2s;padding-top:14px}
+#mgr.mo #mt{transform:none;box-shadow:0 0 30px rgba(0,0,0,.35)}
+#mgr.nc #mt{width:260px}#mgr.nc #mt button span{display:inline}#mgr.nc #mt button{justify-content:flex-start;padding:10px 12px}
+#nv{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40}
+#mgr.mo #nv{display:block}
+}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.c b{font-size:26px;display:block}.c span{color:var(--mut);font-size:13px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.box h2{font-size:16px;margin:0 0 10px}
+.sc{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:start;padding:8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mut);font-weight:600}
+.b{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;margin:1px}
+.ok{background:var(--okb);color:var(--ok)}.warn{background:var(--wb);color:var(--warn)}.bad{background:var(--bb);color:var(--bad)}.gr{background:var(--bd);color:var(--mut)}
+button.a{border:1px solid var(--pri);background:transparent;color:var(--pri);border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;margin-inline-end:4px}
+button.p{border:0;background:var(--pri);color:#fff;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button.p{color:#0f172a}}
+input,select{font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);width:100%;margin-bottom:8px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.it small{color:var(--mut);display:block}
+.up{display:inline-block;padding:5px 12px;border:1px solid var(--pri);border-radius:8px;color:var(--pri);cursor:pointer;font-size:13px}
+.phone{max-width:420px;margin:0 auto}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:9;max-width:90%;text-align:center}
+.hide{display:none}
+@media print{header,.tabs,.noprint,#toast{display:none!important}body{background:#fff;color:#000}.box{break-inside:avoid;border-color:#999}}
+.lk{cursor:pointer;color:var(--pri);text-decoration:underline;font-weight:600}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+<header>
+<div style="display:flex;align-items:center"><button id="nb" onclick="navT()" aria-label="תפריט">☰</button><h1>🛡️ ניהול מאבטחים</h1></div>
+<div class="sw hide" id="sw"><span id="who" style="margin-inline-end:8px"></span><button onclick="logout()">יציאה</button></div>
+</header>
+<div id="login" class="phone" style="padding:30px 14px"><div class="box"><h2>כניסה למערכת</h2><select id="lr" onchange="document.getElementById('lg').style.display=this.value=='g'?'':'none';document.getElementById('lm').style.display=this.value=='m'?'':'none'"><option value="m">מנהל</option><option value="g">מאבטח</option></select><select id="lg" style="display:none"></select><select id="lm"></select><input id="lc" type="password" placeholder="קוד כניסה" inputmode="numeric"><button class="p" style="width:100%" onclick="doLogin()">כניסה</button><button class="a" style="margin-top:10px" onclick="showOnb()">מאבטח חדש? כניסה עם קוד הזמנה</button><p style="color:var(--mut);font-size:12px">להתקנה בטלפון: באייפון Safari ואז שיתוף והוסף למסך הבית. באנדרואיד Chrome ואז תפריט והוסף למסך הבית. אתר הדגמה עם נתוני דוגמה בלבד. קוד מנהל 1234, קוד מאבטח 0000. בגרסה האמיתית: טלפון וסיסמה אישית, אימות דו-שלבי למנהלים, והתרעות במייל ובפוש.</p></div></div>
+<div id="onb" class="phone hide" style="padding:30px 14px"></div>
+<main id="app" class="hide">
+<section id="mgr"><nav id="mt"></nav><div id="nv" onclick="navT(0)"></div><div id="mv"></div></section>
+<section id="gd" class="hide phone"><select id="gsel" onchange="renderG()"></select><div id="gv"></div></section>
+</main>
+<div id="toast"></div>
+<script>
+function p2(x){return(x<10?"0":"")+x}
+function dt(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function pu(s){var a=String(s).split("-");return Date.UTC(+a[0],+a[1]-1,+a[2])}
+function addM(s,m){var a=String(s).split("-").map(Number),t=a[0]*12+(a[1]-1)+m,y=Math.floor(t/12),mo=t%12,dim=new Date(Date.UTC(y,mo+1,0)).getUTCDate();return y+"-"+p2(mo+1)+"-"+p2(Math.min(a[2],dim))}
+var LIC="רישיון נשק",HD="הצהרת בריאות",R9="רענון בסיסי + אקדח (9 שעות)",R45="רענון אקדח (4.5 שעות)",RW="רענון נשק",LR="רענון נשק ארוך";
+var COMB="אימון נשק ארוך + אקדח",AUTH="הרשאת נשק מהחברה",REC_DOCS=["תעודת זהות: צד קדמי","תעודת זהות: צד אחורי","ספח תעודת זהות","תעודת הערכה צבאית",HD,"אישור מותנה"];
+var NAMES={b:[LIC,HD,R9,R45],c:[LIC,HD,RW,LR]};
+var PER={};PER[LIC]=36;PER[HD]=12;PER[COMB]=3;PER[R9]=12;PER[R45]=6;PER[RW]=3;PER[LR]=3;
+var BASIC_T=["קורס שיקוף","קורס בסיסי"],CORE_T=["סיירים","קורס הגנ״ש","אחמ״ש","קורס נהיגה מתקדם"];
+var TN={b:"בסיסי",c:"ליבה"};
+var MGR=21,ROUNDS=[21,7,1],ESC=7,EN="מפקד משמרת";
+function mk(t,o){var x={};NAMES[t].forEach(function(n,i){x[n]=dt(o[i])});return x}
+var G=[
+{id:1,n:"דוד כהן",ph:"050-1112233",t:"c",ex:mk("c",[200,120,15,60]),tr:[{n:"סיירים",e:""},{n:"קורס נהיגה מתקדם",e:dt(20)}],rng:[{d:dt(-70),f:"אימון_מטווח.pdf"}]},
+{id:2,n:"יוסי לוי",ph:"052-2223344",t:"b",ex:mk("b",[18,90,200,-5]),tr:[{n:"קורס שיקוף",e:""}],rng:[{d:dt(-190),f:"מטווח.pdf"}]},
+{id:3,n:"אבי מזרחי",ph:"054-3334455",t:"c",ex:mk("c",[400,30,-3,40]),tr:[{n:"אחמ״ש",e:""},{n:"קורס הגנ״ש",e:dt(200)}],rng:[]},
+{id:4,n:"רון ביטון",ph:"050-4445566",t:"b",ex:mk("b",[-10,200,300,100]),tr:[{n:"קורס בסיסי",e:""}],rng:[{d:dt(-80),f:"מטווח.jpg"}]},
+{id:5,n:"שירן אזולאי",ph:"053-5556677",t:"b",ex:mk("b",[120,75,180,60]),tr:[],rng:[]}];
+var DOCS=[];
+var REC=[{n:"משה פרץ",ph:"050-7778899",t:"b",st:["תעודת זהות: צד קדמי",HD]}];
+var tab="dash";
+function days(s){return Math.round((pu(s)-pu(dt(0)))/864e5)}
+function st(d){return d<0?["bad","פג תוקף"]:d<=MGR?["warn","עומד לפוג"]:["ok","תקין"]}
+function gn(id){var g=G.find(function(x){return x.id==id});return g?g.n:"לא מוקצה"}
+function fd(e){return e.split("-").reverse().join("/")}
+function items(g){return NAMES[g.t].map(function(n){return{n:n,e:g.ex[n]}})}
+function allExp(g){return items(g).concat(g.tr.filter(function(t){return t.e}))}
+function bad(g){return items(g).filter(function(x){return x.e&&days(x.e)<0}).map(function(x){return x.n})}
+function eb(g){if(g.st=="invited")return'<span class="b gr">הוזמן, טרם התחבר</span>';if(g.phase=="rec")return'<span class="b warn">בתהליך גיוס</span>';var b=bad(g);return b.length?'<span class="b bad">לא כשיר: '+b.length+' פגי תוקף</span>':'<span class="b ok">כשיר</span>'}
+function setExp(g,n,e){if(g.ex.hasOwnProperty(n))g.ex[n]=e;else{var t=g.tr.find(function(x){return x.n==n});if(t)t.e=e}}
+function badge(e){if(!e)return'<span class="b gr">לא הוגדר</span>';var s=st(days(e));return'<span class="b '+s[0]+'">'+fd(e)+'</span>'}
+function trb(t){if(!t.e)return'<span class="b ok">✓ '+t.n+'</span>';var s=st(days(t.e));return'<span class="b '+s[0]+'">'+t.n+' · '+fd(t.e)+'</span>'}
+function rnd(d){if(d<0)return"⛔ פג תוקף";var r=ROUNDS.filter(function(x){return x>=d}).length;return"🔔 סבב "+r+" מתוך "+ROUNDS.length}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.style.display="block";clearTimeout(window.tt);window.tt=setTimeout(function(){e.style.display="none"},2800)}
+function mode(m){var mg=document.getElementById("mgr");cls(mg,"hide",m!="m");cls(mg,"mo",false);document.getElementById("nb").style.display=m=="m"?"inline-block":"none";document.getElementById("gd").className=m=="g"?"phone":"hide";if(m=="g")renderG();else renderM()}
+function alerts(th){var a=[];G.forEach(function(g){allExp(g).forEach(function(x){if(!x.e)return;var d=days(x.e);if(d<=th)a.push({g:g,n:x.n,d:d})})});return a.sort(function(x,y){return x.d-y.d})}
+function gtable(t,all){
+var L=G.filter(function(g){return g.t==t&&(all||fg(g))});
+return'<div class="box sc"><h2>מאבטחי '+TN[t]+' ('+L.length+')</h2><table><tr><th>שם</th><th>טלפון</th><th>כשירות</th>'+NAMES[t].map(function(i){return'<th>'+i+'</th>'}).join("")+'<th>אימון מטווח אחרון</th><th>הכשרות</th></tr>'+L.map(function(g){var r=g.rng.length?g.rng[g.rng.length-1].d:"",lh=g.rng.length&&g.rng[g.rng.length-1].hd===false;return'<tr><td><a class="lk" onclick="openFile('+g.id+')">'+g.n+'</a> '+rb(g)+'</td><td>'+g.ph+'</td><td>'+eb(g)+'</td>'+items(g).map(function(x){return'<td>'+badge(x.e)+'</td>'}).join("")+'<td>'+(r?'<span class="b '+(lh?"warn":"ok")+'">'+fd(r)+'</span> ('+g.rng.length+')'+(lh?' <span class="b warn">ללא הצהרת בריאות</span>':''):'<span class="b gr">אין</span>')+'</td><td>'+(g.tr.length?g.tr.map(trb).join(""):'<span class="b gr">אין</span>')+'</td></tr>'}).join("")+'</table></div>'}
+function goTab(t){tab=t;navT(0);renderM();try{window.scrollTo(0,0)}catch(e){}}
+function cls(m,c,on){var a=m.className.split(" ").filter(function(x){return x&&x!=c});if(on)a.push(c);m.className=a.join(" ")}
+function navT(v){var m=document.getElementById("mgr"),mob=window.innerWidth<=760,c=mob?"mo":"nc",has=m.className.split(" ").indexOf(c)>-1;if(v===undefined)v=mob?!has:has;else if(!mob)return;if(mob)cls(m,"mo",!!v);else cls(m,"nc",!v)}
+function renderM(){
+var T=[["dash","סקירה","📊"],["guards","מאבטחים והכשרות","👥"],["docs","מסמכים לאישור ("+DOCS.length+")","📄"],["new","מאבטח חדש","➕"],["sess","סבב רענון","🔄"],["rec","גיוס","📝"],["imp","ייבוא","📥"],["rep","דוח וייצוא","📤"],["set","הגדרות התרעות","🔔"]];
+if(canEdit())T.push(["mgrs","מנהלים","🔑"],["log","יומן פעולות","🧾"]);else T=T.filter(function(t){return["dash","guards","rep"].indexOf(t[0])>-1});if(tab!="file"&&T.every(function(t){return t[0]!=tab}))tab="dash";var mtab=tab=="file"?(FROM||"dash"):tab;document.getElementById("mt").innerHTML=T.map(function(t){return'<button class="'+(mtab==t[0]?"on":"")+'" title="'+t[1].replace(/"/g,"")+'" onclick="goTab(\''+t[0]+'\')"><i>'+t[2]+'</i><span>'+t[1]+'</span></button>'}).join("");
+var A=alerts(MGR),h="";
+if(tab=="dash"){
+var nb0=A.filter(function(x){return x.d<0}).length,cb=G.filter(function(g){return g.t=="b"}).length;
+h='<div class="cards"><div class="c"><b>'+cb+'</b><span>מאבטחי בסיסי</span></div><div class="c"><b>'+(G.length-cb)+'</b><span>מאבטחי ליבה</span></div><div class="c"><b style="color:var(--bad)">'+nb0+'</b><span>פג תוקף</span></div><div class="c"><b style="color:var(--warn)">'+(A.length-nb0)+'</b><span>עומדים לפוג</span></div><div class="c"><b style="color:var(--bad)">'+G.filter(function(g){return bad(g).length}).length+'</b><span>לא כשירים</span></div><div class="c"><b>'+DOCS.length+'</b><span>מסמכים לאישור</span></div></div>';
+h+=dBox()+escBox()+forecast()+'<div class="box"><h2>התרעות למנהל ('+MGR+' ימים לפני)</h2><button class="p" style="margin-bottom:8px" onclick="runR()">▶ הרץ סבב התרעות עכשיו</button> <button class="a" onclick="bulkA(0)">שלח לכל מי שפג</button> <button class="a" onclick="bulkA(1)">שלח לכל מי שפג או עומד לפוג</button>'+A.map(function(x){var s=st(x.d);return'<div class="it"><div><a class="lk" onclick="openFile('+x.g.id+')">'+x.g.n+'</a> <span class="b gr">'+tl(x.g)+'</span> · '+x.n+'<small>'+(x.d<0?"פג לפני "+(-x.d)+" ימים":"עוד "+x.d+" ימים")+'</small></div><div><span class="b '+s[0]+'">'+s[1]+'</span> <button class="a" onclick="toast(\'התרעה נשלחה ל'+x.g.n+' (פוש ומייל)\')">שלח למאבטח</button></div></div>'}).join("")+'</div>'}
+if(tab=="guards"){
+h=(canEdit()?'<div id="sbox">'+statusBox()+'</div>':'')+(canEdit()?'<div class="box"><h2>הוספת הכשרה</h2><div class="row"><select id="fg" onchange="fillT()">'+G.map(function(g){return'<option value="'+g.id+'">'+g.n+' ('+tl(g)+')</option>'}).join("")+'</select><select id="ft"></select><input id="fe" type="date"></div><button class="p" onclick="addT()">הוסף</button><p style="color:var(--mut);font-size:13px;margin:8px 0 0">תאריך תוקף אופציונלי: אם מוגדר, תישלח התרעה לפני שהוא מסתיים. סייר ואחמ״ש הם הכשרות נוספות על ליבה, ולא דרגה.</p></div>':'')+fbox()}
+if(tab=="docs"){
+h='<div class="box"><h2>מסמכים שהועלו על ידי מאבטחים</h2>'+(DOCS.length?DOCS.map(function(d,i){return'<div class="it"><div>'+gn(d.g)+' · '+d.n+'<small>📎 '+esc(d.f)+' · תאריך המסמך: '+fd(d.dd||dt(0))+'</small></div><div><input id="rj'+d.fid+'" placeholder="סיבת דחייה (אם דוחים)" style="width:150px;margin:0 4px 4px 0"> <button class="a" onclick="ap('+i+',1)">אשר</button><button class="a" style="color:var(--bad);border-color:var(--bad)" onclick="ap('+i+',0)">דחה</button></div></div>'}).join(""):'<p style="color:var(--mut)">אין מסמכים הממתינים לאישור ✅</p>')+'<p style="color:var(--mut);font-size:13px;margin:10px 0 0">באישור, התוקף הבא מחושב אוטומטית לפי מחזור הרענון.</p></div>'}
+if(tab=="sess")h=sessHtml();
+if(tab=="new")h=newHtml();
+if(tab=="mgrs")h=mgrHtml();
+if(tab=="log")h=logHtml();
+if(tab=="file")h=fileHtml();
+if(tab=="imp")h=impHtml();
+if(tab=="rep")h=repHtml();
+if(tab=="rec"){
+h='<div class="box"><h2>גיוס מאבטח חדש</h2><div class="row"><input id="rn" placeholder="שם מלא"><input id="rp" placeholder="טלפון"><select id="rt"><option value="b">מאבטח בסיסי</option><option value="c">מאבטח ליבה</option></select></div><button class="p" onclick="addR()">הוסף מועמד</button></div>';
+REC.forEach(function(r,i){var all=REC_DOCS;h+='<div class="box"><h2>'+r.n+' <span class="b gr">'+TN[r.t]+'</span> <small style="color:var(--mut)">'+r.ph+'</small></h2>'+all.map(function(s){var on=r.st.indexOf(s)>-1;return'<label class="it" style="cursor:pointer"><span>'+s+'</span><input type="checkbox" style="width:auto;margin:0" '+(on?"checked":"")+' onchange="tg('+i+',\''+s+'\')"></label>'}).join("")+'<p style="margin:10px 0 0">'+r.st.length+'/'+all.length+' הושלמו</p>'+(r.st.length==all.length?'<button class="p" style="margin-top:8px" onclick="hire('+i+')">סיים גיוס והוסף למאבטחים</button>':'<button class="a" style="margin-top:8px" onclick="toast(\'נשלחה בקשה להשלמת מסמכים ל'+r.n+'\')">שלח תזכורת</button>')+'</div>'})}
+if(tab=="set"){
+h='<div class="box"><h2>מחזורי חידוש</h2><table><tr><th>פריט</th><th>חל על</th><th>כל כמה חודשים</th></tr>'+CY.map(function(c,k){return'<tr><td>'+c[0]+'</td><td>'+c[1]+'</td><td><input id="cy'+k+'" type="number" min="1" max="120" value="'+PER[c[0]]+'" style="width:70px;margin:0"'+(canEdit()?'':' disabled')+'></td></tr>'}).join("")+'</table><p style="color:var(--mut);font-size:13px;margin:8px 0 0">שינוי מחזור חל על חידושים עתידיים בלבד. תוקפים קיימים לא משתנים. לחצו "שמור" למטה.</p></div>';
+h+='<div class="box"><h2>סבבי התרעה</h2><label>למנהל: כמה ימים לפני</label><input id="sm" type="number" value="'+MGR+'"><label>למאבטח: סבבים (ימים לפני, מופרדים בפסיק)</label><input id="sr" value="'+ROUNDS.join(",")+'"><label>הסלמה: אחרי כמה ימים מפקיעת התוקף, כשאין מסמך ממתין</label><input id="se" type="number" value="'+ESC+'"><label>מי מקבל את ההסלמה</label><input id="sn" value="'+EN+'"><button class="p" onclick="saveS()">שמור</button></div>'}
+if(!canEdit())h=h.replace(/<button[\s\S]*?<\/button>/g,"");document.getElementById("mv").innerHTML=h;
+if(tab=="guards"&&canEdit())fillT()}
+function saveS(){var m=parseInt(document.getElementById("sm").value,10),e=parseInt(document.getElementById("se").value,10),r=document.getElementById("sr").value.split(/[,\s]+/).map(Number).filter(function(x){return x>0&&x<=365&&x%1===0}).sort(function(a,b){return b-a}).filter(function(x,i,a){return a.indexOf(x)==i});
+if(!(m>0&&m<=365))return toast("ימים להתרעת מנהל: מספר בין 1 ל-365");if(!(e>=0&&e<=365))return toast("ימי הסלמה: מספר בין 0 ל-365");if(!r.length)return toast("סבבי מאבטח: לפחות מספר אחד, למשל 21,7,1");
+var cv=CY.map(function(c,k){return parseInt(document.getElementById("cy"+k).value,10)});if(cv.some(function(x){return!(x>=1&&x<=120)}))return toast("מחזור חידוש: מספר חודשים בין 1 ל-120");CY.forEach(function(c,k){PER[c[0]]=cv[k]});PER[RW]=PER[COMB];PER[LR]=PER[COMB];aud("עדכן הגדרות התרעות ומחזורים");MGR=m;ESC=e;ROUNDS=r;EN=document.getElementById("sn").value.trim()||"מפקד משמרת";toast("ההגדרות נשמרו");renderM()}
+function runR(){var m=alerts(MGR).length,g=alerts(Math.max.apply(null,ROUNDS)).length;toast("סבב הופעל: "+m+" התרעות למנהל, "+g+" למאבטחים")}
+function fillT(){var g=G.find(function(x){return x.id==document.getElementById("fg").value});document.getElementById("ft").innerHTML=(g.t=="c"?CORE_T:BASIC_T).map(function(n){return'<option>'+n+'</option>'}).join("")}
+function addT(){
+var g=G.find(function(x){return x.id==document.getElementById("fg").value}),n=document.getElementById("ft").value,e=document.getElementById("fe").value;
+var t=g.tr.find(function(x){return x.n==n});if(t)t.e=e;else g.tr.push({n:n,e:e});
+renderM();toast(n+" נוסף ל"+g.n)}
+function ap(i,ok){var d=DOCS[i],g=G.find(function(x){return x.id==d.g}),e=g&&gf(g).find(function(f){return f.id==d.fid});if(e)resolveDoc(g,e,ok,whyOf(d.fid));else DOCS.splice(i,1);toast(ok?"המסמך אושר והתוקף עודכן לפי המחזור":"המסמך נדחה, נשלחה הודעה למאבטח");renderM()}
+function addR(){var n=document.getElementById("rn").value.trim();if(!n)return toast("יש להזין שם");REC.push({n:esc(n),ph:esc(document.getElementById("rp").value),t:document.getElementById("rt").value,st:[]});renderM()}
+function tg(i,s){var a=REC[i].st,k=a.indexOf(s);k>-1?a.splice(k,1):a.push(s);renderM()}
+function hire(i){var r=REC.splice(i,1)[0],x={};NAMES[r.t].forEach(function(n){x[n]=""});x[HD]=addM(dt(0),PER[HD]);var g={id:Date.now(),n:r.n,ph:r.ph,t:r.t,ex:x,tr:[],rng:[],files:[],phase:"work"};REC_DOCS.forEach(function(k){addFile(g,k,"נאסף ידנית",null,dt(0),"ok","מנהל")});G.push(g);toast(r.n+" נוסף למאבטחים. מסמכי העבודה (רישיון והרשאה) יועלו בהמשך");renderM()}
+function recBox(g){
+var ok=REC_DOCS.filter(function(k){return fst(g,k)=="ok"}).length;
+return'<div class="box"><h2>שלום '+g.n.split(" ")[0]+' 👋 '+eb(g)+'</h2><p style="margin:0 0 8px">תהליך הגיוס: יש להעלות את המסמכים הבאים. אחרי שהמנהל יאשר את כולם ותתחיל לעבוד, תתבקש להעלות גם רישיון נשק והרשאת נשק מהחברה.</p><label style="font-size:13px;color:var(--mut)">תאריך המסמך (חשוב להצהרת הבריאות)</label><input id="ud" type="date" value="'+dt(0)+'"><p style="margin:0"><b>'+ok+'/'+REC_DOCS.length+'</b> אושרו</p>'+REC_DOCS.map(function(k){return docRow(g,k,false)}).join("")+'</div>'}
+function docRow(g,k,exp){
+var f=lastF(g,k),s=fst(g,k),u=(s=="missing"||s=="bad")?'<div style="width:100%"><label class="up">📤 העלה<input type="file" accept=".pdf,.jpg,.jpeg,.png,.heic,.webp" class="hide" onchange="upk('+g.id+',\''+k+'\',this)"></label></div>':'';
+return'<div class="it"><div>'+k+'<small>'+(f?'📎 '+esc(f.f)+(s=="bad"?' · נדחה'+(f.why?': '+esc(f.why):'')+', יש להעלות מחדש':''):'טרם הועלה')+'</small></div><div>'+fbadge(s)+'</div>'+u+'</div>'}
+function renderG(){
+var s=document.getElementById("gsel");
+if(s.options.length!=G.length){var v=s.value;s.innerHTML=G.map(function(g){return'<option value="'+g.id+'">'+g.n+' ('+tl(g)+')</option>'}).join("");if(v)s.value=v}
+if(ME&&ME.r=="g"){s.value=ME.id}var g=G.find(function(x){return x.id==s.value})||G[0];
+var h="";
+if(g.phase=="rec"){h=recBox(g)}else{
+h='<div class="box"><h2>שלום '+g.n.split(" ")[0]+' 👋 <span class="b gr">מאבטח '+tl(g)+'</span> '+eb(g)+'</h2><label style="font-size:13px;color:var(--mut)">תאריך האימון או המסמך שמופיע בקובץ</label><input id="ud" type="date" value="'+dt(0)+'">'+items(g).map(function(x){var d=x.e?days(x.e):0,z=x.e?st(d):["gr","לא הוגדר"],pd=pend(g,x.n);return'<div class="it"><div>'+x.n+'<small>'+(!x.e?"טרם הוגדר תוקף":d<0?"פג לפני "+(-d)+" ימים":"תוקף עד "+fd(x.e)+" ("+d+" ימים)")+'</small></div><div>'+(pd?'<span class="b gr">ממתין לאישור</span>':'<span class="b '+z[0]+'">'+z[1]+'</span>')+'</div><div style="width:100%"><label class="up">📤 העלה אישור חדש<input type="file" accept=".pdf,.jpg,.jpeg,.png,.heic,.webp" class="hide" onchange="upk('+g.id+',\''+x.n+'\',this)"></label></div></div>'}).join("")+(g.t=="c"?'<div class="it"><div>אישור אימון נשק ארוך + אקדח<small>מעדכן את שני הרענונים, אחת לשלושה חודשים</small></div><div>'+fbadge(fst(g,COMB))+'</div><div style="width:100%"><label class="up">📤 העלה אישור אימון חדש<input type="file" accept=".pdf,.jpg,.jpeg,.png,.heic,.webp" class="hide" onchange="upk('+g.id+',\''+COMB+'\',this)"></label></div></div>':'')+'</div>';
+h+='<div class="box"><h2>מסמכים נוספים</h2>'+docRow(g,AUTH,false)+'</div>';
+h+='<div class="box"><h2>אישורי אימון מהמטווח</h2>'+(g.rng.length?g.rng.slice().reverse().map(function(r){return'<div class="it"><span>🎯 '+fd(r.d)+'</span><small>'+esc(r.f)+'</small></div>'}).join(""):'<p style="color:var(--mut);margin:0">עדיין לא אושר אישור אימון</p>')+'<p style="color:var(--mut);font-size:13px;margin:8px 0 0">כל אישור אימון חדש מעלים בשורת הרענון המתאימה למעלה. אחרי אישור המנהל הוא נוסף לכאן.</p></div>';
+h+='<div class="box"><h2>ההכשרות שלי</h2>'+(g.tr.length?g.tr.map(trb).join(""):'<p style="color:var(--mut);margin:0">עדיין אין הכשרות נוספות</p>')+'</div>';
+var A=alerts(Math.max.apply(null,ROUNDS)).filter(function(x){return x.g.id==g.id});
+h+='<div class="box"><h2>🔔 התראות</h2>'+(A.length?A.map(function(x){return'<div class="it"><span>'+rnd(x.d)+': '+x.n+(x.d<0?(x.d<=-ESC?" · הוסלם ל"+EN:""):" בעוד "+x.d+" ימים")+'</span></div>'}).join(""):'<p style="color:var(--mut);margin:0">אין התראות. הכל תקין ✅</p>')+'</div>';
+if(items(g).some(function(x){return!x.e})||fst(g,AUTH)=="missing")h='<div class="box" style="border-color:var(--pri)"><b>השלב הבא:</b> העלה מסמך לכל פריט שמסומן "טרם הוגדר" ואת הרשאת הנשק מהחברה, והמנהל יאשר.</div>'+h}
+document.getElementById("gv").innerHTML=h}
+var FC=null,FNS=[LIC,HD,R9,R45,RW,LR],FB=["פג תוקף","תוקף עד 30 יום","31 עד 60 יום","61 עד 90 יום"];
+function fcb(d){return d<0?0:d<=30?1:d<=60?2:d<=90?3:-1}
+function fcHtml(){var h='<div class="box sc"><h2>תחזית 90 יום: כמה צריכים חידוש</h2><p style="color:var(--mut);font-size:13px;margin:0 0 8px">לחיצה על מספר פותחת את רשימת המאבטחים</p><table><tr><th>פריט</th><th>פג</th><th>30 יום</th><th>31-60</th><th>61-90</th></tr>';
+FNS.forEach(function(n,k){var c=[0,0,0,0];G.forEach(function(g){var e=g.ex[n];if(!e)return;var b=fcb(days(e));if(b>-1)c[b]++});h+='<tr><td>'+n+'</td>'+c.map(function(v,b){var on=FC&&FC.k==k&&FC.b==b;return'<td>'+(v?'<a class="lk" style="text-decoration:none" onclick="fcPick('+k+','+b+')"><span class="b '+(b==0?"bad":b==1?"warn":"gr")+'"'+(on?' style="outline:2px solid var(--pri)"':'')+'>'+v+'</span></a>':'-')+'</td>'}).join("")+'</tr>'});
+h+='</table>';
+if(FC){var n=FNS[FC.k],L=G.filter(function(g){var e=g.ex[n];return e&&fcb(days(e))==FC.b}).sort(function(a,b){return days(a.ex[n])-days(b.ex[n])});
+h+='<div style="margin-top:12px;border-top:1px solid var(--bd);padding-top:10px"><div class="it" style="border:0"><b>'+n+' · '+FB[FC.b]+' ('+L.length+')</b><a class="lk" onclick="fcPick(-1)">סגור ✕</a></div>'+(L.length?'<button class="p" style="margin:4px 0 8px" onclick="fcSend()">📣 שלח התרעה לכולם ברשימה ('+L.length+')</button>'+L.map(function(g){var d=days(g.ex[n]);return'<div class="it"><div><a class="lk" onclick="openFile('+g.id+')">'+g.n+'</a> <span class="b gr">'+tl(g)+'</span><small>'+g.ph+'</small></div><div><span class="b '+(d<0?"bad":d<=30?"warn":"gr")+'">'+fd(g.ex[n])+'</span><small>'+(d<0?"פג לפני "+(-d)+" ימים":d==0?"פג היום":"עוד "+d+" ימים")+'</small></div></div>'}).join(""):'<p style="color:var(--mut);margin:0">אין</p>')+'</div>'}
+return h+'</div>'}
+function fcSend(){if(!FC)return;var n=FNS[FC.k],c=G.filter(function(g){var e=g.ex[n];return e&&fcb(days(e))==FC.b}).length;toast(c?'התרעה על '+n+' נשלחה ל-'+c+' מאבטחים (פוש ומייל)':'אין למי לשלוח')}
+function fcPick(k,b){FC=(k<0||(FC&&FC.k==k&&FC.b==b))?null:{k:k,b:b};var e=document.getElementById("fcbox");if(e)e.innerHTML=fcHtml()}
+function forecast(){return'<div id="fcbox">'+fcHtml()+'</div>'}
+var SS={n:RW,d:""};
+function sessHtml(){
+if(!SS.d)SS.d=dt(0);
+var o=[RW,LR,R9,R45,HD].map(function(n){return'<option'+(n==SS.n?' selected':'')+'>'+n+'</option>'}).join("");
+var L=G.filter(function(g){var e=g.ex[SS.n];return e&&days(e)<=days(SS.d)+30});
+return'<div class="box"><h2>סבב רענון קבוצתי</h2><div class="row"><select onchange="SS.n=this.value;renderM()">'+o+'</select><input type="date" value="'+SS.d+'" onchange="SS.d=this.value;renderM()"></div><p style="color:var(--mut);font-size:13px;margin:0 0 6px">מוצגים מי שהרענון שלהם פג או יפוג עד 30 יום אחרי תאריך הסבב. סמנו את מי שהשתתף.</p>'+(L.length?L.map(function(g){return'<label class="it" style="cursor:pointer"><span><input type="checkbox" class="sk" value="'+g.id+'" checked style="width:auto;margin:0 0 0 8px"> '+g.n+' <span class="b gr">'+tl(g)+'</span></span>'+badge(g.ex[SS.n])+'</label>'}).join("")+'<button class="p" style="margin-top:10px" onclick="doSess()">סמן כהושלם לנבחרים</button>':'<p style="color:var(--mut)">אין מאבטחים הזקוקים לרענון זה בטווח הזה ✅</p>')+'</div>'}
+function doSess(){var ids=[].slice.call(document.querySelectorAll(".sk:checked")).map(function(x){return+x.value});if(!ids.length)return toast("לא נבחרו מאבטחים");ids.forEach(function(id){var g=G.find(function(x){return x.id==id});g.ex[SS.n]=addM(SS.d,PER[SS.n]);if(SS.n!=HD){g.rng.push({d:SS.d,f:"סבב קבוצתי: "+SS.n,hd:true});g.rng.sort(function(a,b){return a.d<b.d?-1:1})}});toast(ids.length+" מאבטחים עודכנו, התוקף הבא חושב מתאריך הסבב");renderM()}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var FL={q:"",t:"",s:""},IM=[];
+function fg(g){var q=FL.q.trim();if(q&&g.n.indexOf(q)<0&&g.ph.indexOf(q)<0)return false;if(FL.s=="bad")return bad(g).length>0;if(FL.s=="warn")return allExp(g).some(function(x){return x.e&&days(x.e)<=MGR});return true}
+function gts(){return(FL.t!="c"?gtable("b"):"")+(FL.t!="b"?gtable("c"):"")}
+function gtRef(){document.getElementById("gt").innerHTML=gts()}
+function fbox(){return'<div class="box noprint"><div class="row"><input placeholder="חיפוש שם או טלפון" value="'+esc(FL.q)+'" oninput="FL.q=this.value;gtRef()"><select onchange="FL.t=this.value;gtRef()"><option value="">כל הסוגים</option><option value="b"'+(FL.t=="b"?" selected":"")+'>בסיסי</option><option value="c"'+(FL.t=="c"?" selected":"")+'>ליבה</option></select><select onchange="FL.s=this.value;gtRef()"><option value="">כל הסטטוסים</option><option value="bad"'+(FL.s=="bad"?" selected":"")+'>יש פג תוקף</option><option value="warn"'+(FL.s=="warn"?" selected":"")+'>פג או עומד לפוג</option></select></div><button class="a" onclick="bulkF()">שלח התרעה לכל המוצגים</button><button class="a" onclick="exportCsv()">ייצוא CSV</button></div><div id="gt">'+gts()+'</div>'}
+function bulkF(){var n=0;G.forEach(function(g){if((FL.t&&g.t!=FL.t)||!fg(g))return;if(allExp(g).some(function(x){return x.e&&days(x.e)<=MGR}))n++});toast(n?"התרעה נשלחה ל-"+n+" מאבטחים":"אין מאבטחים עם התרעה בתצוגה")}
+function bulkA(m){var ids={};alerts(MGR).forEach(function(x){if(m||x.d<0)ids[x.g.id]=1});var n=Object.keys(ids).length;toast(n?"התרעה נשלחה ל-"+n+" מאבטחים":"אין למי לשלוח")}
+function pend(g,n){return DOCS.some(function(q){return q.g==g.id&&q.n==n})}
+function escBox(){var L=alerts(MGR).filter(function(x){return x.d<=-ESC&&!pend(x.g,x.n)});if(!L.length)return"";return'<div class="box"><h2>⚠️ הסלמה ל'+esc(EN)+' (פג יותר מ-'+ESC+' ימים, ללא מסמך ממתין)</h2>'+L.map(function(x){return'<div class="it"><div>'+x.g.n+' · '+x.n+'<small>פג לפני '+(-x.d)+' ימים</small></div><button class="a" onclick="toast(\'הועבר ל'+esc(EN)+': '+x.g.n+'\')">העבר עכשיו</button></div>'}).join("")+'</div>'}
+function anchorDl(fn,blob){var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+async function getDl(){if(typeof claude=="undefined")return null;try{return await claude.use("downloads")}catch(e){return null}}
+async function saveF(fn,txt){var b=new Blob(["\uFEFF"+txt],{type:"text/csv;charset=utf-8"}),d=await getDl();if(!d)return anchorDl(fn,b);try{await d.save({filename:fn,data:"\uFEFF"+txt})}catch(e){if(!e||e.code!="declined")toast("השמירה נכשלה")}}
+function q(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+function exportCsv(){var all=[LIC,HD,R9,R45,RW,LR],r=[["שם","טלפון","סוג","כשירות"].concat(all,["אימון מטווח אחרון","הכשרות"])];G.forEach(function(g){r.push([g.n,g.ph,tl(g),bad(g).length?"לא כשיר":"כשיר"].concat(all.map(function(n){return g.ex.hasOwnProperty(n)&&g.ex[n]?g.ex[n]:""}),[g.rng.length?g.rng[g.rng.length-1].d:"",g.tr.map(function(t){return t.n+(t.e?" ("+t.e+")":"")}).join("; ")]))});saveF("דוח-מאבטחים-"+dt(0)+".csv",r.map(function(x){return x.map(q).join(",")}).join("\r\n"))}
+function repHtml(){var nb=G.filter(function(g){return bad(g).length}).length;return'<div class="box"><h2>דוח מצב הכשרות · '+fd(dt(0))+'</h2><p style="margin:0 0 8px">סה״כ '+G.length+' מאבטחים · '+(G.length-nb)+' כשירים · '+nb+' לא כשירים</p><div class="noprint"><button class="p" onclick="exportCsv()">ייצוא CSV (נפתח באקסל)</button><p style="color:var(--mut);font-size:13px">לשמירה כ-PDF: תפריט Export ← PDF של הדף, שמדפיס את הדוח בלבד.</p></div></div>'+gtable("b",true)+gtable("c",true)}
+function pd(v){if(v instanceof Date)return new Date(v.getTime()-v.getTimezoneOffset()*6e4).toISOString().slice(0,10);v=String(v||"").trim();var m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[3]).slice(-2);m=v.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})/);if(m)return(m[3].length==2?"20"+m[3]:m[3])+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2);return""}
+function csvLine(l,d){var o=[],c="",inq=false;for(var i=0;i<l.length;i++){var ch=l[i];if(inq){if(ch=='"'){if(l[i+1]=='"'){c+='"';i++}else inq=false}else c+=ch}else if(ch=='"')inq=true;else if(ch==d){o.push(c);c=""}else c+=ch}o.push(c);return o}
+function parseText(t){t=t.replace(/^\uFEFF/,"");var ls=t.split(/\r?\n/).filter(function(x){return x.trim()});if(ls.length<2)return toast("לא נמצאו שורות נתונים");var d=[",",";","\t"].sort(function(a,b){return ls[0].split(b).length-ls[0].split(a).length})[0];var h=csvLine(ls[0],d);handleRows(ls.slice(1).map(function(l){var c=csvLine(l,d),o={};h.forEach(function(k,i){o[k]=c[i]==null?"":c[i]});return o}))}
+function handleRows(rows){IM=[];rows.forEach(function(r0,i){var r={};Object.keys(r0).forEach(function(k){r[k.trim()]=r0[k]});var n=String(r["שם"]||"").trim();if(!n)return;var t=String(r["סוג"]||"").indexOf("ליבה")>-1?"c":"b",ex={};NAMES[t].forEach(function(nm){var d=pd(r[nm]);ex[nm]=d?addM(d,PER[nm]):""});IM.push({id:Date.now()+i,n:esc(n),ph:esc(String(r["טלפון"]||"").trim()),t:t,ex:ex,tr:[],rng:[],phase:"work",files:[]})});if(!IM.length)toast("לא זוהו מאבטחים. בדקו את שמות העמודות");renderM()}
+function readFile(el){var f=el.files[0];if(!f)return;var r=new FileReader();if(/\.(csv|txt)$/i.test(f.name)){r.onload=function(){parseText(r.result)};r.readAsText(f)}else{if(typeof XLSX=="undefined")return toast("קריאת אקסל לא זמינה כאן, שמרו כ-CSV");r.onload=function(){var wb=XLSX.read(r.result,{type:"array",cellDates:true});handleRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""}))};r.readAsArrayBuffer(f)}}
+function tmpl(){var h=["שם","טלפון","סוג",LIC,HD,R9,R45,RW,LR];saveF("תבנית-ייבוא-מאבטחים.csv",[h,["ישראל ישראלי","050-0000000","בסיסי",dt(-100),dt(-200),dt(-150),dt(-60),"",""],["דני דוגמה","052-0000000","ליבה",dt(-100),dt(-200),"","",dt(-30),dt(-30)]].map(function(x){return x.map(q).join(",")}).join("\r\n"))}
+function doImport(){var a=0;IM.forEach(function(g){if(G.some(function(x){return x.n==g.n&&x.ph==g.ph}))return;G.push(g);a++});toast("יובאו "+a+" מאבטחים (כפילויות דולגו)");IM=[];tab="guards";renderM()}
+function impHtml(){return'<div class="box"><h2>ייבוא מאבטחים מאקסל או CSV</h2><p style="margin:0 0 8px;color:var(--mut);font-size:14px">עמודות: שם, טלפון, סוג (בסיסי או ליבה), ולכל פריט את <b>התאריך האחרון שבוצע</b>. המערכת תחשב לבד את התוקף הבא לפי המחזור.</p><button class="a" onclick="tmpl()">הורד תבנית</button> <label class="up">📂 בחר קובץ (xlsx או csv)<input type="file" accept=".csv,.txt,.xlsx,.xls" class="hide" onchange="readFile(this)"></label><textarea id="ip" rows="4" style="width:100%;margin-top:10px;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)" placeholder="או הדביקו כאן טבלה מהאקסל"></textarea><button class="a" onclick="parseText(document.getElementById(\'ip\').value)">קרא נתונים</button></div>'+(IM.length?'<div class="box sc"><h2>תצוגה מקדימה: '+IM.length+' מאבטחים</h2><table><tr><th>שם</th><th>טלפון</th><th>סוג</th></tr>'+IM.map(function(g){return'<tr><td>'+g.n+'</td><td>'+g.ph+'</td><td>'+tl(g)+'</td></tr>'}).join("")+'</table><button class="p" style="margin-top:10px" onclick="doImport()">ייבא '+IM.length+' מאבטחים</button></div>':'')}
+var ADM=[{id:1,n:"מנהל ראשי",ph:"",lv:"full",st:"active"}],LV={full:"מנהל מלא",view:"צפייה בלבד"};
+function tl(g){return g.t=="b"?"בסיסי":"ליבה"}
+function rb(g){var r=g.tr.filter(function(x){return x.n=="סיירים"||x.n=="אחמ״ש"}).map(function(x){return x.n});return r.length?'<span class="b ok">'+r.join(" · ")+'</span>':''}
+function canEdit(){return!(ME&&ME.v)}
+function fillLm(){var e=document.getElementById("lm");if(e)e.innerHTML=ADM.filter(function(a){return a.st!="invited"&&!a.off}).map(function(a){return'<option value="'+a.id+'">'+a.n+'</option>'}).join("")}
+var ST={g:0,to:"",d1:"",d2:""},SL=[["b","בסיסי"],["c","ליבה"]];
+function stOf(g){return g.t}
+function slab(k){var r=SL.find(function(x){return x[0]==k});return r?r[1]:k}
+function statusBox(){
+var gs=G.filter(function(x){return x.st!="invited"});if(!gs.length)return"";
+var g=gs.find(function(x){return x.id==ST.g})||gs[0];ST.g=g.id;
+var cur=stOf(g),to=ST.to||cur,grp=(to=="b")!=(cur=="b"),toC=to!="b";
+var h='<div class="box"><h2>שינוי סטטוס מאבטח</h2><div class="row"><select onchange="ST.g=+this.value;ST.to=\'\';ST.d1=\'\';ST.d2=\'\';refSb()">'+gs.map(function(x){return'<option value="'+x.id+'"'+(x.id==g.id?' selected':'')+'>'+x.n+' ('+tl(x)+')</option>'}).join("")+'</select><select onchange="ST.to=this.value;refSb()">'+SL.map(function(x){return'<option value="'+x[0]+'"'+(x[0]==to?' selected':'')+'>'+x[1]+(x[0]==cur?' (נוכחי)':'')+'</option>'}).join("")+'</select></div>';
+if(grp)h+='<p style="color:var(--mut);font-size:13px;margin:4px 0">מעבר '+(toC?'לליבה':'לבסיסי')+' מחליף את סט הרענונים. אפשר להזין את תאריכי הרענון האחרונים, והתוקף הבא יחושב לפי המחזור. אם משאירים ריק הפריט יסומן "לא הוגדר".</p><div class="row"><div><label style="font-size:13px">'+(toC?RW:R9)+': תאריך אחרון</label><input type="date" value="'+ST.d1+'" oninput="ST.d1=this.value"></div><div><label style="font-size:13px">'+(toC?LR:R45)+': תאריך אחרון</label><input type="date" value="'+ST.d2+'" oninput="ST.d2=this.value"></div></div>';
+h+='<button class="p" onclick="setSt()">עדכן סטטוס</button>';
+if(g.hist&&g.hist.length)h+='<div style="margin-top:10px"><b style="font-size:13px">היסטוריית '+g.n+'</b>'+g.hist.slice().reverse().map(function(x){return'<div class="it"><span>'+fd(x.d)+'</span><span>'+x.f+' ← '+x.t+'</span></div>'}).join("")+'</div>';
+if(g.hist&&g.hist.length&&g.hist[g.hist.length-1].snap)h+='<button class="a" style="margin-top:8px" onclick="undoSt()">↩ בטל שינוי אחרון</button>';return h+'</div>'}
+function undoSt(){var g=G.find(function(x){return x.id==ST.g}),h=g&&g.hist&&g.hist[g.hist.length-1];if(!h||!h.snap)return;g.t=h.snap.t;g.ex=h.snap.ex;g.hist.pop();aud("ביטל שינוי סטטוס: "+g.n);toast("השינוי בוטל");renderM()}
+function refSb(){var e=document.getElementById("sbox");if(e)e.innerHTML=statusBox()}
+function setSt(){
+var g=G.find(function(x){return x.id==ST.g});if(!g)return;
+var cur=stOf(g),to=ST.to||cur;if(to==cur)return toast("לא נבחר סטטוס חדש");
+var nt=to,snap={t:g.t,ex:JSON.parse(JSON.stringify(g.ex))};
+if(nt!=g.t){var ex={};NAMES[nt].forEach(function(k){ex[k]=g.ex[k]||""});
+if(nt=="c"){ex[RW]=ST.d1?addM(ST.d1,PER[RW]):"";ex[LR]=ST.d2?addM(ST.d2,PER[LR]):""}else{ex[R9]=ST.d1?addM(ST.d1,PER[R9]):"";ex[R45]=ST.d2?addM(ST.d2,PER[R45]):""}
+g.ex=ex;g.t=nt}
+g.hist=g.hist||[];g.hist.push({d:dt(0),f:slab(cur),t:slab(to),snap:snap});aud("שינה סטטוס: "+g.n+", "+slab(cur)+" ← "+slab(to));
+toast(g.n+": "+slab(cur)+" ← "+slab(to));ST.to="";ST.d1="";ST.d2="";renderM()}
+function solo(id){return ADM.filter(function(x){return x.lv=="full"&&!x.off&&x.st!="invited"}).length<2&&ADM.some(function(x){return x.id==id&&x.lv=="full"})}
+function mgrHtml(){
+var A=ADM.filter(function(a){return a.st!="invited"}),P=ADM.filter(function(a){return a.st=="invited"});
+var h='<div class="box"><h2>הקמת מנהל חדש</h2><div class="row"><input id="an" placeholder="שם מלא"><input id="ap" placeholder="טלפון" inputmode="tel"><select id="al"><option value="full">מנהל מלא</option><option value="view">צפייה בלבד (סגן, מפקד משמרת)</option></select></div><button class="p" onclick="newAdm()">הקם ושלח הזמנה</button><p style="color:var(--mut);font-size:13px;margin:8px 0 0">ההזמנה זהה לזו של מאבטח: קוד חד-פעמי במייל וכניסה מדף הפתיחה. מנהל מלא יכול לשנות הכול. צפייה בלבד רואה סקירה, מאבטחים ודוחות ולא משנה דבר.</p></div>';
+h+='<div class="box"><h2>מנהלים פעילים ('+A.length+')</h2>'+A.map(function(a){var me=ME&&ME.id==a.id;return'<div class="it"><div>'+a.n+(me?' <span class="b gr">אתה</span>':'')+(a.off?' <span class="b bad">מושבת</span>':'')+'<small>'+(a.ph||'מנהל ראשי')+'</small></div><div><select style="width:auto;margin:0" onchange="setLv('+a.id+',this.value)"'+(me?' disabled':'')+'><option value="full"'+(a.lv=="full"?' selected':'')+'>מנהל מלא</option><option value="view"'+(a.lv=="view"?' selected':'')+'>צפייה בלבד</option></select> '+(me?'':'<button class="a" onclick="offAdm('+a.id+')">'+(a.off?'הפעל':'השבת')+'</button>')+'</div></div>'}).join("")+'</div>';
+h+='<div class="box"><h2>הזמנות מנהלים ('+P.length+')</h2>'+(P.length?P.map(function(a){return'<div class="it"><div>'+a.n+' <span class="b gr">'+LV[a.lv]+'</span><small>'+a.ph+' · קוד הזמנה (להדמיה בלבד): <b>'+a.code+'</b></small></div><div><button class="a" onclick="toast(\'ההזמנה נשלחה שוב ל'+a.n+'\')">שלח שוב</button><button class="a" style="color:var(--bad);border-color:var(--bad)" onclick="cancelAdm('+a.id+')">בטל</button></div></div>'}).join(""):'<p style="color:var(--mut);margin:0">אין הזמנות פתוחות</p>')+'</div>';
+return h}
+function newAdm(){var n=document.getElementById("an").value.trim(),p=document.getElementById("ap").value.trim(),l=document.getElementById("al").value;if(!n||!p)return toast("יש להזין שם וטלפון");if(ADM.concat(G).some(function(x){return x.ph==esc(p)}))return toast("משתמש עם הטלפון הזה כבר קיים");ADM.push({id:Date.now(),n:esc(n),ph:esc(p),lv:l,st:"invited",code:String(Math.floor(100000+Math.random()*900000))});aud("הקים משתמש חדש: "+n);toast("הוקם "+n+", ההזמנה נשלחה למייל");renderM()}
+function cancelAdm(id){var i=ADM.findIndex(function(x){return x.id==id});if(i>-1){ADM.splice(i,1);toast("ההזמנה בוטלה");renderM()}}
+function setLv(id,v){aud("שינה הרשאת מנהל");var a=ADM.find(function(x){return x.id==id});if(!a||(ME&&ME.id==id))return renderM();if(v=="view"&&solo(id)){toast("חייב להישאר לפחות מנהל מלא אחד");return renderM()}a.lv=v;toast("ההרשאה עודכנה: "+a.n+", "+LV[v]);renderM()}
+function offAdm(id){aud("שינה הפעלת מנהל");var a=ADM.find(function(x){return x.id==id});if(!a||(ME&&ME.id==id))return;if(!a.off&&solo(id)){toast("חייב להישאר לפחות מנהל מלא אחד");return}a.off=!a.off;toast(a.n+(a.off?" הושבת":" הופעל"));renderM()}
+var AUD=[],CY=[[HD,"כולם"],[LIC,"כולם"],[R9,"בסיסי"],[R45,"בסיסי"],[COMB,"ליבה (מעדכן נשק ונשק ארוך)"]];
+function who(){if(!ME)return"מערכת";if(ME.r=="m"){var a=ADM.find(function(x){return x.id==ME.id});return a?a.n:"מנהל"}return gn(ME.id)}
+function aud(a){AUD.push({t:new Date(),w:who(),a:a});if(AUD.length>500)AUD.shift()}
+function logHtml(){return'<div class="box"><h2>יומן פעולות ('+AUD.length+')</h2><p style="color:var(--mut);font-size:13px;margin:0 0 8px">מי עשה מה ומתי: צפייה בתיקים, הורדות, אישורים ושינויים. בהדמיה היומן נמחק ברענון.</p>'+(AUD.length?AUD.slice(-100).reverse().map(function(x){return'<div class="it"><div>'+esc(x.a)+'<small>'+esc(x.w)+'</small></div><small>'+x.t.toLocaleString("he-IL")+'</small></div>'}).join(""):'<p style="color:var(--mut);margin:0">אין פעולות</p>')+'</div>'}
+var FID=1000,FILE=0,FROM="dash",DQ="";
+function gf(g){return g.files||(g.files=[])}
+function lastF(g,k){var a=gf(g).filter(function(f){return f.k==k});return a.length?a[a.length-1]:null}
+function fst(g,k){var f=lastF(g,k);return f?f.st:"missing"}
+function fbadge(s){return s=="ok"?'<span class="b ok">אושר</span>':s=="pending"?'<span class="b warn">ממתין לאישור</span>':s=="bad"?'<span class="b bad">נדחה</span>':'<span class="b gr">חסר</span>'}
+function addFile(g,k,f,blob,dd,stt,by){var e={id:++FID,k:k,f:f,blob:blob||null,up:dt(0),dd:dd||dt(0),st:stt,by:by||""};gf(g).push(e);return e}
+function applyDoc(g,k,dd){if(k==COMB){g.ex[RW]=addM(dd,PER[COMB]);g.ex[LR]=addM(dd,PER[COMB]);return}setExp(g,k,addM(dd,PER[k]||12))}
+function finalize(g,e){applyDoc(g,e.k,e.dd);if([R9,R45,COMB].indexOf(e.k)>-1){e.rr={d:e.dd,f:e.f,blob:e.blob};g.rng.push(e.rr);g.rng.sort(function(a,b){return a.d<b.d?-1:1})}}
+function upFile(g,k,file,dd,mgr){aud("העלה "+k+(mgr?" בשם "+g.n:" ("+g.n+")"));var e=addFile(g,k,file.name,file,dd,mgr?"ok":"pending",mgr?"מנהל":"מאבטח");if(mgr)finalize(g,e);else DOCS.push({g:g.id,n:k,f:file.name,dd:e.dd,fid:e.id});return e}
+function resolveDoc(g,e,ok,why){e.st=ok?"ok":"bad";e.dec=true;e.why=ok?"":(why||"");var i=DOCS.findIndex(function(d){return d.fid==e.id});if(i>-1)DOCS.splice(i,1);if(ok){e.prevEx=JSON.parse(JSON.stringify(g.ex));finalize(g,e)}aud((ok?"אישר ":"דחה ")+e.k+" של "+g.n+(e.why?" ("+e.why+")":""))}
+function whyOf(fid){var x=document.getElementById("rj"+fid);return x?x.value.trim():""}
+function lastDec(g){var a=gf(g).filter(function(f){return f.dec});return a.length?a.reduce(function(m,f){return f.id>m.id?f:m}):null}
+function undoF(gid,fid){var g=G.find(function(x){return x.id==gid}),e=g&&gf(g).find(function(f){return f.id==fid}),l=g&&lastDec(g);if(!e||!l||l.id!=e.id)return toast("אפשר לבטל רק את ההחלטה האחרונה של המאבטח");if(e.st=="ok"){if(e.prevEx)g.ex=e.prevEx;if(e.rr){var i=g.rng.indexOf(e.rr);if(i>-1)g.rng.splice(i,1)}}e.st="pending";e.dec=false;e.why="";e.prevEx=null;e.rr=null;DOCS.push({g:g.id,n:e.k,f:e.f,dd:e.dd,fid:e.id});aud("ביטל החלטה: "+e.k+" של "+g.n);toast("ההחלטה בוטלה והמסמך חזר להמתנה");renderM()}
+function okF(f){var n=(f.name||"").toLowerCase();if(!/\.(pdf|jpe?g|png|heic|webp)$/.test(n)){toast("סוג קובץ לא נתמך. מותר: PDF, JPG, PNG, HEIC");return false}if((f.size||f.length||0)>10485760){toast("הקובץ גדול מדי (עד 10MB)");return false}return true}
+function upk(id,k,el){if(!el.files.length||!okF(el.files[0]))return;var g=G.find(function(x){return x.id==id}),u=document.getElementById("ud");upFile(g,k,el.files[0],(u&&u.value)||dt(0),false);toast("המסמך נשלח למנהל לאישור");renderG()}
+function mupk(id,k,el){if(!el.files.length||!okF(el.files[0]))return;var g=G.find(function(x){return x.id==id}),u=document.getElementById("fud");upFile(g,k,el.files[0],(u&&u.value)||dt(0),true);toast("המסמך נוסף לתיק ואושר");renderM()}
+function fAct(gid,fid,ok){var g=G.find(function(x){return x.id==gid}),e=g&&gf(g).find(function(f){return f.id==fid});if(!e)return;resolveDoc(g,e,ok,whyOf(fid));toast(ok?"המסמך אושר":"המסמך נדחה, נשלחה הודעה למאבטח");renderM()}
+function finRec(id){var g=G.find(function(x){return x.id==id});var m=REC_DOCS.filter(function(k){return fst(g,k)!="ok"});if(m.length)return toast("עדיין חסרים או ממתינים: "+m.join(", "));g.phase="work";aud("אישר סיום גיוס: "+g.n);toast(g.n+" התחיל לעבוד. עכשיו יתבקש להעלות רישיון נשק והרשאה");renderM()}
+function openFile(id){var gg=G.find(function(x){return x.id==id});if(gg)aud("צפה בתיק של "+gg.n);FILE=id;FROM=tab=="file"?FROM:tab;tab="file";renderM();try{window.scrollTo(0,0)}catch(e){}}
+function dlist(){var q=DQ.trim(),L=G.filter(function(g){return!q||g.n.indexOf(q)>-1||g.ph.indexOf(q)>-1});if(!L.length)return'<p style="color:var(--mut);margin:8px 0 0">לא נמצאו מאבטחים</p>';return L.slice(0,30).map(function(g){return'<div class="it"><div><a class="lk" onclick="openFile('+g.id+')">'+g.n+'</a> '+rb(g)+'<small>'+g.ph+'</small></div><div><span class="b gr">'+tl(g)+'</span> '+eb(g)+'</div></div>'}).join("")+(L.length>30?'<p style="color:var(--mut);font-size:13px;margin:8px 0 0">מוצגים 30 מתוך '+L.length+'. חפשו כדי לצמצם.</p>':'')}
+function dRef(){var e=document.getElementById("dlbox");if(e)e.innerHTML=dlist()}
+function dBox(){return'<div class="box"><h2>כל המאבטחים ('+G.length+')</h2><input placeholder="חיפוש לפי שם או טלפון. לחיצה על מאבטח פותחת את התיק שלו" value="'+esc(DQ)+'" oninput="DQ=this.value;dRef()"><div id="dlbox">'+dlist()+'</div></div>'}
+function frow(g,k,exp){
+var f=lastF(g,k),s=fst(g,k),n=gf(g).filter(function(x){return x.k==k}).length,x="";
+if(exp){if(k==COMB)x=' · נשק: '+badge(g.ex[RW])+' ארוך: '+badge(g.ex[LR]);else if(g.ex.hasOwnProperty(k))x=' · תוקף: '+badge(g.ex[k])}
+return'<div class="it"><div>'+k+x+'<small>'+(f&&f.st=="bad"&&f.why?'<span style="color:var(--bad)">נדחה: '+esc(f.why)+'</span><br>':'')+(f?'📎 '+esc(f.f)+' · הועלה '+fd(f.up)+(f.by?' ע״י '+f.by:'')+(n>1?' · '+n+' גרסאות':''):'טרם הועלה')+'</small></div><div>'+fbadge(s)+(canEdit()&&s=="pending"?' <input id="rj'+f.id+'" placeholder="סיבת דחייה" style="width:130px;margin:0"> <button class="a" onclick="fAct('+g.id+','+f.id+',1)">אשר</button><button class="a" style="color:var(--bad);border-color:var(--bad)" onclick="fAct('+g.id+','+f.id+',0)">דחה</button>':'')+(canEdit()&&f&&f.dec&&lastDec(g)&&lastDec(g).id==f.id?' <button class="a" onclick="undoF('+g.id+','+f.id+')">↩ בטל החלטה</button>':'')+(f&&f.blob?' <button class="a" onclick="dlFile('+g.id+','+f.id+')">הורד</button>':'')+'</div>'+(canEdit()?'<div style="width:100%"><label class="up">📤 '+(s=="ok"?"העלה גרסה חדשה":"העלה בשם המאבטח")+'<input type="file" accept=".pdf,.jpg,.jpeg,.png,.heic,.webp" class="hide" onchange="mupk('+g.id+',\''+k+'\',this)"></label></div>':'')+'</div>'}
+function fileHtml(){
+var g=G.find(function(x){return x.id==FILE});if(!g)return'<div class="box">המאבטח לא נמצא. <a class="lk" onclick="tab=\'dash\';renderM()">חזרה לסקירה</a></div>';
+var d=g.det||{};
+var h='<div class="box"><a class="lk" onclick="tab=FROM||\'dash\';renderM()">← חזרה</a><div class="it" style="border:0"><div><h2 style="margin:0">'+g.n+' '+rb(g)+'</h2><small>'+g.ph+(d.em?' · '+d.em:'')+(d.city?' · '+d.city:'')+(d.ecn?' · חירום: '+d.ecn+' '+d.ecp:'')+(g.joined?' · הצטרף '+fd(g.joined):'')+'</small></div><div><span class="b gr">'+tl(g)+'</span> '+eb(g)+' <span class="b '+(g.phase=="rec"?"warn":"ok")+'">'+(g.phase=="rec"?"בגיוס":"עובד")+'</span></div></div><button class="p" onclick="zipG('+g.id+')">⬇ הורד תיק מלא (ZIP)</button>'+(g.phase=="rec"?' <button class="a" onclick="finRec('+g.id+')">אשר סיום גיוס והתחלת עבודה</button>':'')+'<p style="color:var(--mut);font-size:12px;margin:8px 0 0">בהדמיה התיק כולל את הקבצים שהועלו בסשן הזה. קבצי הדוגמה מופיעים כקובץ טקסט עם שם הקובץ.</p></div>';
+if(canEdit())h+='<div class="box"><label style="font-size:13px">תאריך המסמך או האימון (להעלאה בשם המאבטח)</label><input id="fud" type="date" value="'+dt(0)+'"></div>';
+h+='<div class="box"><h2>מסמכי גיוס</h2>'+REC_DOCS.map(function(k){return frow(g,k,k==HD)}).join("")+'</div>';
+var wd=[LIC,AUTH].concat(g.t=="b"?[R9,R45]:[COMB]);
+h+='<div class="box"><h2>מסמכי עבודה והכשרה'+(g.phase=="rec"?' <small style="color:var(--mut)">(נפתחים אחרי תחילת עבודה)</small>':'')+'</h2>'+wd.map(function(k){return frow(g,k,true)}).join("")+'</div>';
+h+='<div class="box"><h2>אישורי אימון מהמטווח ('+g.rng.length+')</h2>'+(g.rng.length?g.rng.slice().reverse().map(function(r){return'<div class="it"><span>🎯 '+fd(r.d)+'</span><small>'+esc(r.f)+'</small></div>'}).join(""):'<p style="color:var(--mut);margin:0">אין</p>')+'</div>';
+h+='<div class="box"><h2>הכשרות</h2>'+(g.tr.length?g.tr.map(trb).join(""):'<p style="color:var(--mut);margin:0">אין</p>')+'</div>';
+if(g.hist&&g.hist.length)h+='<div class="box"><h2>היסטוריית סטטוס</h2>'+g.hist.slice().reverse().map(function(x){return'<div class="it"><span>'+fd(x.d)+'</span><span>'+x.f+' ← '+x.t+'</span></div>'}).join("")+'</div>';
+return h}
+function safe(s){return String(s).replace(/&#?\w+;/g,"").replace(/[^\u0590-\u05FFa-zA-Z0-9 ._-]/g,"").trim()||"file"}
+function un(s){return String(s==null?"":s).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&")}
+function extOf(n){var m=/\.[A-Za-z0-9]{1,5}$/.exec(n||"");return m?m[0]:""}
+function buildZip(g){
+var z=new JSZip(),root=z.folder(safe(un(g.n))),fl={r:root.folder("1 מסמכי גיוס"),w:root.folder("2 מסמכי עבודה"),t:root.folder("3 אימוני מטווח")};
+gf(g).forEach(function(e){var c=REC_DOCS.indexOf(e.k)>-1?"r":([R9,R45,COMB].indexOf(e.k)>-1?"t":"w"),nm=safe(e.k)+" ("+e.dd+")"+(e.st=="ok"?"":" ["+(e.st=="pending"?"ממתין":"נדחה")+"]");if(e.blob)fl[c].file(nm+extOf(e.f),e.blob);else fl[c].file(nm+".txt","קובץ לדוגמה בהדמיה: "+e.f)});
+g.rng.forEach(function(r){if(gf(g).some(function(e){return e.f==r.f&&e.dd==r.d}))return;var nm="אימון מטווח "+r.d;if(r.blob)fl.t.file(nm+extOf(r.f),r.blob);else fl.t.file(nm+".txt","קובץ לדוגמה בהדמיה: "+r.f)});
+var d=g.det||{},rows=[["שם",un(g.n)],["טלפון",un(g.ph)],["סוג",tl(g)],["שלב",g.phase=="rec"?"בגיוס":"עובד"],["כשירות",g.phase=="rec"?"בתהליך גיוס":bad(g).length?"לא כשיר":"כשיר"],["אימייל",un(d.em)],["עיר",un(d.city)],["איש קשר לחירום",d.ecn?un(d.ecn)+" "+un(d.ecp):""],["הצטרף",g.joined||""],[],["פריט","תוקף"]];
+items(g).forEach(function(x){rows.push([x.n,x.e||""])});rows.push([],["מסמך","קובץ","תאריך","סטטוס"]);
+gf(g).forEach(function(e){rows.push([e.k,e.f,e.dd,e.st=="ok"?"אושר":e.st=="pending"?"ממתין":"נדחה"])});
+root.file("סיכום.csv","\uFEFF"+rows.map(function(r){return r.map(q).join(",")}).join("\r\n"));
+return z.generateAsync({type:"blob"})}
+async function saveB(fn,blob){var d=await getDl();if(!d)return anchorDl(fn,blob);try{await d.save({filename:fn,data:blob})}catch(e){if(!e||e.code!="declined")toast("השמירה נכשלה")}}
+async function zipG(id){var g0=G.find(function(x){return x.id==id});if(g0)aud("הוריד תיק מלא של "+g0.n);var g=G.find(function(x){return x.id==id});if(!g)return;if(typeof JSZip=="undefined")return toast("רכיב ה-ZIP לא נטען. נסו לרענן");toast("מכין את התיק...");try{var b=await buildZip(g);await saveB("תיק מאבטח - "+safe(un(g.n))+".zip",b)}catch(e){toast("יצירת התיק נכשלה")}}
+function dlFile(gid,fid){var g1=G.find(function(x){return x.id==gid});if(g1)aud("הוריד קובץ מתיק של "+g1.n);var g=G.find(function(x){return x.id==gid}),e=g&&gf(g).find(function(f){return f.id==fid});if(!e||!e.blob)return toast("בהדמיה זה קובץ לדוגמה ללא תוכן להורדה");saveB(safe(un(g.n))+" - "+safe(e.k)+extOf(e.f),e.blob)}
+function initSeeds(){
+G.forEach(function(g){g.phase="work";g.files=[];REC_DOCS.forEach(function(k){addFile(g,k,k.replace(/[: ]+/g,"_")+".pdf",null,dt(-300),"ok","מנהל")});addFile(g,LIC,"רישיון_נשק.pdf",null,dt(-200),"ok","מנהל");addFile(g,AUTH,"הרשאה_מהחברה.pdf",null,dt(-200),"ok","מנהל")});
+var a=G.find(function(x){return x.id==2}),b=G.find(function(x){return x.id==4}),e1=addFile(a,R45,"אישור_רענון.pdf",null,dt(0),"pending","מאבטח"),e2=addFile(b,LIC,"רישיון_חדש.jpg",null,dt(0),"pending","מאבטח");
+DOCS.push({g:2,n:R45,f:e1.f,dd:e1.dd,fid:e1.id},{g:4,n:LIC,f:e2.f,dd:e2.dd,fid:e2.id});
+var ex={};NAMES.b.forEach(function(k){ex[k]=""});
+var n={id:6,n:"עומר בן דוד",ph:"050-6667788",t:"b",ex:ex,tr:[],rng:[],files:[],phase:"rec",st:"active",joined:dt(-2),det:{em:"",city:"בית שמש",ecn:"אבא",ecp:"050-1234567"}};
+addFile(n,REC_DOCS[0],"ת״ז_קדמי.jpg",null,dt(-1),"ok","מאבטח");addFile(n,REC_DOCS[1],"ת״ז_אחורי.jpg",null,dt(-1),"ok","מאבטח");
+var e3=addFile(n,REC_DOCS[2],"ספח.jpg",null,dt(0),"pending","מאבטח");G.push(n);DOCS.push({g:6,n:REC_DOCS[2],f:e3.f,dd:e3.dd,fid:e3.id})}
+var OB=null;
+function newHtml(){
+var P=G.filter(function(g){return g.st=="invited"}),J=G.filter(function(g){return g.det});
+var h='<div class="box"><h2>הקמת מאבטח חדש</h2><div class="row"><input id="ng" placeholder="שם מלא"><input id="np" placeholder="טלפון" inputmode="tel"><select id="nt"><option value="b">מאבטח בסיסי</option><option value="c">מאבטח ליבה</option></select></div><button class="p" onclick="newG()">הקם ושלח הזמנה</button><p style="color:var(--mut);font-size:13px;margin:8px 0 0">המאבטח מקבל קוד הזמנה חד-פעמי במייל, נכנס מדף הפתיחה, ממלא פרטים ומתחבר לאפליקציה.</p></div>';
+h+='<div class="box"><h2>הזמנות שממתינות ('+P.length+')</h2>'+(P.length?P.map(function(g){return'<div class="it"><div>'+g.n+' <span class="b gr">'+tl(g)+'</span><small>'+g.ph+' · קוד הזמנה (להדמיה בלבד): <b>'+g.code+'</b></small></div><div><button class="a" onclick="toast(\'ההזמנה נשלחה שוב ל'+g.n+'\')">שלח שוב</button><button class="a" style="color:var(--bad);border-color:var(--bad)" onclick="cancelG('+g.id+')">בטל</button></div></div>'}).join(""):'<p style="color:var(--mut);margin:0">אין הזמנות פתוחות</p>')+'</div>';
+h+='<div class="box"><h2>הצטרפו ומילאו פרטים ('+J.length+')</h2>'+(J.length?J.map(function(g){var d=g.det;return'<div class="it"><div>'+g.n+' <span class="b gr">'+tl(g)+'</span><small>'+g.ph+(d.em?' · '+d.em:'')+(d.city?' · '+d.city:'')+'<br>איש קשר לחירום: '+d.ecn+' '+d.ecp+'</small></div><span class="b ok">הצטרף '+fd(g.joined)+'</span></div>'}).join(""):'<p style="color:var(--mut);margin:0">עדיין אין</p>')+'</div>';
+return h}
+function newG(){var n=document.getElementById("ng").value.trim(),p=document.getElementById("np").value.trim(),t=document.getElementById("nt").value;if(!n||!p)return toast("יש להזין שם וטלפון");if(G.some(function(x){return x.ph==esc(p)}))return toast("מאבטח עם הטלפון הזה כבר קיים");var ex={};NAMES[t].forEach(function(k){ex[k]=""});var c=String(Math.floor(100000+Math.random()*900000));G.push({id:Date.now(),n:esc(n),ph:esc(p),t:t,ex:ex,tr:[],rng:[],files:[],phase:"rec",st:"invited",code:c});aud("הקים משתמש חדש: "+n);toast("הוקם "+n+", ההזמנה נשלחה למייל");renderM()}
+function cancelG(id){var i=G.findIndex(function(x){return x.id==id});if(i>-1){G.splice(i,1);toast("ההזמנה בוטלה");renderM()}}
+function showOnb(){document.getElementById("login").className="hide";document.getElementById("onb").className="phone";OB={g:null,step:0};renderOnb()}
+function renderOnb(){
+var o=document.getElementById("onb"),h="";
+if(OB.step==0)h='<div class="box"><h2>כניסה עם קוד הזמנה</h2><input id="op" placeholder="הטלפון שהוזן עבורך" inputmode="tel"><input id="oc" placeholder="קוד הזמנה (6 ספרות)" inputmode="numeric"><button class="p" style="width:100%" onclick="onbAuth()">המשך</button><button class="a" style="margin-top:10px" onclick="logout()">חזרה</button></div>';
+if(OB.step==1){var g=OB.g;h='<div class="box"><h2>ברוך הבא, '+g.n.split(" ")[0]+' 👋</h2><p style="margin:0 0 10px">'+(OB.adm?'הוקמת במערכת כמנהל ('+LV[g.lv]+'). שני צעדים קצרים:':'הוקמת במערכת כמאבטח '+tl(g)+'. שלושה צעדים קצרים:')+'</p><div class="it"><span>1. מילוי פרטים</span></div><div class="it"><span>2. בחירת סיסמה והתחברות</span></div>'+(OB.adm?'':'<div class="it"><span>3. העלאת המסמכים שלך לאישור המנהל</span></div><p style="color:var(--mut);font-size:13px">לאחר מכן תראה את הסטטוס שלך ותקבל התראות לפני כל רענון, קורס או חידוש רישיון.</p>')+'<button class="p" style="width:100%" onclick="OB.step=2;renderOnb()">מתחילים</button></div>'}
+if(OB.step==2){var g2=OB.g;h='<div class="box"><h2>פרטים אישיים</h2><label>שם מלא</label><input id="fn" value="'+g2.n+'"><label>טלפון</label><input value="'+g2.ph+'" readonly><label>אימייל (אופציונלי)</label><input id="fe2" type="email" inputmode="email">'+(OB.adm?'':'<label>עיר מגורים (אופציונלי)</label><input id="ct"><label>איש קשר לחירום: שם</label><input id="ecn"><label>איש קשר לחירום: טלפון</label><input id="ecp" inputmode="tel">')+'<label>סיסמה (לפחות 8 תווים)</label><input id="pw1" type="password" autocomplete="new-password"><label>אימות סיסמה</label><input id="pw2" type="password" autocomplete="new-password"><label class="it" style="cursor:pointer"><span>קראתי ואני מסכים לטיפול במידע האישי שלי לצורך ניהול הכשרות ורישיונות</span><input id="cs" type="checkbox" style="width:auto;margin:0"></label><button class="p" style="width:100%;margin-top:8px" onclick="onbDone()">סיום והתחברות</button><p style="color:var(--mut);font-size:12px">הדמיה: הסיסמה לא נשמרת, וכניסה חוזרת בהדמיה היא עם הקוד הרגיל. במערכת אמיתית הסיסמה תישמר מוצפנת, עם אימות דו-שלבי.</p></div>'}
+o.innerHTML=h}
+function onbAuth(){var p=esc(document.getElementById("op").value.trim()),c=document.getElementById("oc").value.trim();var f=function(x){return x.st=="invited"&&x.ph==p&&x.code==c},g=G.find(f),a=g?null:ADM.find(f);if(!g&&!a)return toast("טלפון או קוד שגויים");OB.g=g||a;OB.adm=!!a;OB.step=1;renderOnb()}
+function onbDone(){
+var v=function(i){return document.getElementById(i).value.trim()},n=v("fn");
+if(!n)return toast("יש להזין שם מלא");
+if(!OB.adm&&(!v("ecn")||!v("ecp")))return toast("יש להזין איש קשר לחירום");
+if(document.getElementById("pw1").value.length<8)return toast("הסיסמה חייבת להכיל לפחות 8 תווים");
+if(document.getElementById("pw1").value!=document.getElementById("pw2").value)return toast("הסיסמאות אינן זהות");
+if(!document.getElementById("cs").checked)return toast("יש לאשר את הטיפול במידע האישי");
+var g=OB.g,adm=OB.adm;g.n=esc(n);g.st="active";g.code=null;g.joined=dt(0);
+if(!adm)g.det={em:esc(v("fe2")),city:esc(v("ct")),ecn:esc(v("ecn")),ecp:esc(v("ecp"))};else g.em=esc(v("fe2"));
+OB=null;toast("ברוך הבא! הפרטים נשמרו");enter(adm?"m":"g",g.id)}
+var ME=null,idleT;
+function resetIdle(){clearTimeout(idleT);if(ME)idleT=setTimeout(function(){logout();toast("נותקת עקב חוסר פעילות")},300000)}
+["click","keydown","touchstart"].forEach(function(e){document.addEventListener(e,resetIdle)});
+function showLogin(){ME=null;if(document.getElementById("nb"))document.getElementById("nb").style.display="none";OB=null;fillLm();if(document.getElementById("onb"))document.getElementById("onb").className="hide";document.getElementById("login").className="phone";document.getElementById("app").className="hide";document.getElementById("sw").className="sw hide";document.getElementById("lg").innerHTML=G.filter(function(g){return g.st!="invited"}).map(function(g){return'<option value="'+g.id+'">'+g.n+'</option>'}).join("")}
+function logout(){showLogin()}
+function enter(r,id){var A=r=="m"?ADM.find(function(a){return a.id==id}):null;ME=r=="m"?{r:"m",id:id,v:!!(A&&A.lv=="view")}:{r:"g",id:id};document.getElementById("login").className="hide";document.getElementById("onb").className="hide";document.getElementById("app").className="";document.getElementById("sw").className="sw";document.getElementById("who").textContent=r=="m"?(A?A.n:"מנהל"):gn(ME.id);document.getElementById("gsel").style.display=r=="g"?"none":"";mode(r);aud("נכנס למערכת");resetIdle()}
+function doLogin(){var r=document.getElementById("lr").value,c=document.getElementById("lc").value;if(c!=(r=="m"?"1234":"0000"))return toast("קוד שגוי");document.getElementById("lc").value="";enter(r,r=="m"?+document.getElementById("lm").value:+document.getElementById("lg").value)}
+initSeeds();showLogin();
+</script>
+</body>
+</html>
